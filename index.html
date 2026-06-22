@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RBSC Lawn Bowls — Inter-Club League Signup</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/dist/tabler-icons.min.css">
+<style>
+  :root {
+    --navy: #014494;
+    --navy-dark: #1a3a5c;
+    --gold: #C9A84C;
+    --gold-text: #856404;
+    --teal: #30D5C8;
+    --bg: #f7f7f5;
+    --card: #ffffff;
+    --border: #e2e2de;
+    --text-primary: #1c1c1a;
+    --text-secondary: #6b6b65;
+    --text-tertiary: #99988f;
+    --danger-bg: #fcebeb;
+    --danger-text: #791f1f;
+    --success-bg: #eaf3de;
+    --success-text: #27500a;
+    --warning-bg: #faeeda;
+    --warning-text: #633806;
+    --info-bg: #e6f1fb;
+    --info-text: #0c447c;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+  }
+  .page { max-width: 720px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+  .header { border-bottom: 1px solid var(--border); padding-bottom: 1.25rem; margin-bottom: 1.5rem; }
+  .club-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--navy-dark); color: #e8c84a;
+    font-size: 12px; font-weight: 600; padding: 4px 12px;
+    border-radius: var(--radius-md); margin-bottom: 0.75rem; letter-spacing: 0.04em;
+  }
+  h1 { font-size: 26px; font-weight: 700; color: var(--text-primary); line-height: 1.3; }
+  .subtitle { font-size: 14px; color: var(--text-secondary); margin-top: 6px; }
+  .rev-note {
+    font-size: 12px; color: var(--text-tertiary); margin-top: 10px;
+    background: #f0f0ec; padding: 8px 12px; border-radius: var(--radius-md);
+  }
+
+  .form-section { margin-bottom: 1.75rem; }
+  .form-section h2 { font-size: 17px; font-weight: 700; color: var(--text-primary); margin-bottom: 0.25rem; }
+  .sec-hint { font-size: 13px; color: var(--text-secondary); margin-bottom: 0.85rem; }
+
+  .rounds-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .round-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 1rem 1.1rem; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s;
+    position: relative;
+  }
+  .round-card:hover { border-color: var(--navy); }
+  .round-card.selected { border: 2px solid var(--navy-dark); box-shadow: 0 0 0 1px var(--navy-dark) inset; }
+  .round-card.selected .round-venue { color: var(--navy-dark); }
+  .round-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-tertiary); margin-bottom: 4px; }
+  .round-label { font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 2px; }
+  .round-venue { font-size: 13px; color: var(--text-secondary); margin-bottom: 4px; }
+  .round-dates { font-size: 12px; color: var(--text-tertiary); }
+  .round-home, .round-away {
+    display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px;
+    border-radius: var(--radius-md); margin-top: 8px; letter-spacing: 0.04em;
+  }
+  .round-home { background: var(--navy-dark); color: #e8c84a; }
+  .round-away { background: var(--info-bg); color: var(--info-text); }
+  .check-mark { position: absolute; top: 12px; right: 14px; font-size: 18px; color: var(--navy-dark); display: none; }
+  .round-card.selected .check-mark { display: block; }
+
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+  .field label { font-size: 13px; color: var(--text-secondary); font-weight: 500; }
+  .field-row .field { margin-bottom: 0; }
+  input[type="text"], input[type="email"] {
+    width: 100%; height: 38px; padding: 0 12px; font-size: 14px;
+    border: 1px solid var(--border); border-radius: var(--radius-md);
+    background: var(--card); color: var(--text-primary); outline: none;
+    transition: border-color 0.15s;
+  }
+  input[type="text"]:focus, input[type="email"]:focus { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(1,68,148,0.1); }
+
+  .roster-header { display: grid; grid-template-columns: 32px 1fr 1fr 32px; gap: 8px; align-items: center; padding: 0 10px; margin-bottom: 4px; }
+  .roster-header span { font-size: 11px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+  .player-row {
+    display: grid; grid-template-columns: 32px 1fr 1fr 32px; gap: 8px; align-items: center;
+    padding: 7px 10px; border-radius: var(--radius-md); background: var(--card);
+    border: 1px solid var(--border); margin-bottom: 6px;
+  }
+  .player-num { font-size: 12px; font-weight: 600; color: var(--text-tertiary); text-align: center; }
+  .reserve-divider { display: flex; align-items: center; gap: 8px; margin: 14px 0 8px; }
+  .reserve-divider span { font-size: 12px; color: var(--text-tertiary); white-space: nowrap; font-weight: 600; }
+  .reserve-divider::before, .reserve-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .player-row input { border: none; background: transparent; padding: 0; height: auto; font-size: 14px; }
+  .player-row input:focus { box-shadow: none; }
+  .remove-btn {
+    background: none; border: none; padding: 4px; cursor: pointer; color: var(--text-tertiary);
+    font-size: 16px; line-height: 1; display: flex; align-items: center; justify-content: center;
+  }
+  .remove-btn:hover { color: var(--danger-text); }
+
+  .add-player-btn {
+    display: flex; align-items: center; gap: 6px; background: var(--card);
+    border: 1.5px dashed var(--border); border-radius: var(--radius-md);
+    padding: 9px 14px; font-size: 13px; font-weight: 500; color: var(--text-secondary);
+    cursor: pointer; width: 100%; justify-content: center; margin-top: 4px;
+  }
+  .add-player-btn:hover { background: #f0f0ec; border-color: var(--navy); }
+  .add-player-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .counter-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 14px; background: #f0f0ec; border-radius: var(--radius-md);
+    margin-bottom: 0.75rem; font-size: 13px; color: var(--text-secondary);
+  }
+  .counter-bar strong { color: var(--text-primary); }
+
+  .fee-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 14px; background: var(--warning-bg); border-radius: var(--radius-md);
+    margin-bottom: 1rem; font-size: 13px; color: var(--warning-text); font-weight: 500;
+  }
+
+  .submit-btn {
+    width: 100%; padding: 13px; background: var(--navy-dark); color: #e8c44a;
+    border: none; border-radius: var(--radius-lg); font-size: 15px; font-weight: 700;
+    cursor: pointer; letter-spacing: 0.02em; transition: opacity 0.15s;
+  }
+  .submit-btn:hover { opacity: 0.9; }
+  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .msg { padding: 11px 14px; border-radius: var(--radius-md); font-size: 13px; margin-bottom: 1rem; display: none; font-weight: 500; }
+  .msg.error { background: var(--danger-bg); color: var(--danger-text); display: block; }
+  .msg.success { background: var(--success-bg); color: var(--success-text); display: block; }
+
+  .reg-section { margin-top: 2rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
+  .reg-section h2 { font-size: 17px; font-weight: 700; color: var(--text-primary); margin-bottom: 0.85rem; }
+  .reg-table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--card); border-radius: var(--radius-md); overflow: hidden; }
+  .reg-table th { text-align: left; font-weight: 600; color: var(--text-secondary); padding: 8px 10px; border-bottom: 1px solid var(--border); background: #f0f0ec; }
+  .reg-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); color: var(--text-primary); vertical-align: top; }
+  .reg-table tr:last-child td { border-bottom: none; }
+  .reg-round-tag { font-size: 11px; background: #f0f0ec; color: var(--text-secondary); padding: 2px 8px; border-radius: var(--radius-md); display: inline-block; font-weight: 500; }
+  .no-regs { font-size: 13px; color: var(--text-tertiary); font-style: italic; padding: 0.5rem 0; }
+  .reserve-badge { font-size: 10px; color: var(--text-tertiary); background: #f0f0ec; padding: 1px 6px; border-radius: 99px; margin-left: 4px; vertical-align: middle; }
+  .loading { font-size: 13px; color: var(--text-tertiary); padding: 0.5rem 0; }
+  .round-group-title { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+  .round-group-meta { font-size: 12px; color: var(--text-secondary); }
+  .footer-note { text-align: center; font-size: 12px; color: var(--text-tertiary); margin-top: 2.5rem; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="club-badge"><i class="ti ti-trophy" aria-hidden="true"></i> RBSC Lawn Bowls</div>
+    <h1>Inter-Club League 2026–2027<br>Player sign-up</h1>
+    <p class="subtitle">Register to play in a match round — up to 10 squad players and 5 reserves per round.</p>
+    <p class="rev-note"><i class="ti ti-refresh" aria-hidden="true"></i>
+      Updated to reflect the 23 May 2026 PSC League meeting: match subs are now 350 THB/player, and Round 3 singles is played over 15 ends with a fixed jack.
+    </p>
+  </div>
+
+  <div id="msgBox" class="msg"></div>
+
+  <div class="form-section">
+    <h2>Select a round</h2>
+    <p class="sec-hint">Choose which match weekend you want to play in. RBSC away rounds are played as a Saturday + Sunday double.</p>
+    <div class="rounds-grid" id="roundsGrid">
+      <div class="round-card" data-round="1" onclick="selectRound(1)">
+        <div class="check-mark"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <div class="round-tag">Round 1 · Home</div>
+        <div class="round-label">Royal Bangkok Sports Club</div>
+        <div class="round-venue"><i class="ti ti-map-pin"></i> Bangkok</div>
+        <div class="round-dates">Sat 5 Sep 2026</div>
+        <span class="round-home">Home</span>
+      </div>
+      <div class="round-card" data-round="2" onclick="selectRound(2)">
+        <div class="check-mark"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <div class="round-tag">Round 2 · Away (double)</div>
+        <div class="round-label">Pattaya away weekend</div>
+        <div class="round-venue"><i class="ti ti-map-pin"></i> Pattaya (venue per fixture list)</div>
+        <div class="round-dates">Sat 7 & Sun 8 Nov 2026</div>
+        <span class="round-away">Away · 2 games</span>
+      </div>
+      <div class="round-card" data-round="3" onclick="selectRound(3)">
+        <div class="check-mark"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <div class="round-tag">Round 3 · Away (double)</div>
+        <div class="round-label">Pattaya away weekend</div>
+        <div class="round-venue"><i class="ti ti-map-pin"></i> Pattaya (venue per fixture list)</div>
+        <div class="round-dates">Sat 9 & Sun 10 Jan 2027</div>
+        <span class="round-away">Away · 2 games</span>
+      </div>
+      <div class="round-card" data-round="4" onclick="selectRound(4)">
+        <div class="check-mark"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <div class="round-tag">Round 4 · Home</div>
+        <div class="round-label">Royal Bangkok Sports Club</div>
+        <div class="round-venue"><i class="ti ti-map-pin"></i> Bangkok</div>
+        <div class="round-dates">Sat 6 Mar 2027</div>
+        <span class="round-home">Home</span>
+      </div>
+      <div class="round-card" data-round="5" onclick="selectRound(5)">
+        <div class="check-mark"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <div class="round-tag">Round 5 · Away (double)</div>
+        <div class="round-label">Pattaya away weekend</div>
+        <div class="round-venue"><i class="ti ti-map-pin"></i> Pattaya (venue per fixture list)</div>
+        <div class="round-dates">Sat 1 & Sun 2 May 2027</div>
+        <span class="round-away">Away · 2 games</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h2>Contact details</h2>
+    <p class="sec-hint">Person submitting this registration.</p>
+    <div class="field-row">
+      <div class="field"><label for="contactName">Your name</label><input type="text" id="contactName" placeholder="Full name"></div>
+      <div class="field"><label for="contactEmail">Email</label><input type="email" id="contactEmail" placeholder="email@rbsc.th"></div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h2>Squad roster</h2>
+    <p class="sec-hint">Add up to 10 squad players and 5 reserves. At least 1 player required. No player may play 2 pairs games on a match day.</p>
+
+    <div class="counter-bar">
+      <span>Squad: <strong id="squadCount">0</strong> / 10</span>
+      <span>Reserves: <strong id="reserveCount">0</strong> / 5</span>
+    </div>
+
+    <div class="fee-bar">
+      <span><i class="ti ti-coin"></i> Match subs: 350 THB per player per match day</span>
+      <span id="feeTotal">0 THB</span>
+    </div>
+
+    <div class="roster-header">
+      <span>#</span><span>Name</span><span>Member no.</span><span></span>
+    </div>
+
+    <div id="squadList"></div>
+
+    <div class="reserve-divider"><span>Reserves</span></div>
+
+    <div id="reserveList"></div>
+
+    <div style="display:flex;gap:8px;margin-top:8px;">
+      <button class="add-player-btn" id="addSquadBtn" onclick="addPlayer('squad')">
+        <i class="ti ti-plus"></i> Add squad player
+      </button>
+      <button class="add-player-btn" id="addReserveBtn" onclick="addPlayer('reserve')">
+        <i class="ti ti-plus"></i> Add reserve
+      </button>
+    </div>
+  </div>
+
+  <button class="submit-btn" id="submitBtn" onclick="submitRegistration()">
+    <i class="ti ti-send"></i> Submit registration
+  </button>
+
+  <div class="reg-section">
+    <h2>Registrations</h2>
+    <div id="regsList"><p class="loading">Loading registrations…</p></div>
+  </div>
+
+  <p class="footer-note">RBSC Lawn Bowls Inter-Club League 2026–2027 — for internal club use</p>
+</div>
+
+<script>
+// ---- CONFIGURATION ----
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwnHwhYidMUUqXvEWkdta2SLWpcqp6EnJOBYeidlEnUn6_0wsmFupcY3cJPyTXoj6O0/exec";
+
+const ROUNDS = {
+  1: 'Round 1 – RBSC Bangkok, Home (5 Sep 2026)',
+  2: 'Round 2 – Pattaya Away Double (7–8 Nov 2026)',
+  3: 'Round 3 – Pattaya Away Double (9–10 Jan 2027)',
+  4: 'Round 4 – RBSC Bangkok, Home (6 Mar 2027)',
+  5: 'Round 5 – Pattaya Away Double (1–2 May 2027)'
+};
+const MATCH_FEE = 350;
+const DOUBLE_ROUNDS = [2, 3, 5];
+
+let selectedRound = null;
+let squadPlayers = [];
+let reservePlayers = [];
+let pidSeq = 0;
+
+function selectRound(n) {
+  selectedRound = n;
+  document.querySelectorAll('.round-card').forEach(c => c.classList.remove('selected'));
+  document.querySelector(`.round-card[data-round="${n}"]`).classList.add('selected');
+  updateCounts();
+}
+
+function addPlayer(type) {
+  const id = ++pidSeq;
+  const list = type === 'squad' ? squadPlayers : reservePlayers;
+  const max = type === 'squad' ? 10 : 5;
+  if (list.length >= max) return;
+  list.push({ id, name: '', memberNo: '' });
+  renderRosters();
+}
+
+function removePlayer(type, id) {
+  if (type === 'squad') squadPlayers = squadPlayers.filter(p => p.id !== id);
+  else reservePlayers = reservePlayers.filter(p => p.id !== id);
+  renderRosters();
+}
+
+function updatePlayer(type, id, field, val) {
+  const list = type === 'squad' ? squadPlayers : reservePlayers;
+  const p = list.find(p => p.id === id);
+  if (p) p[field] = val;
+  updateCounts();
+}
+
+function renderRosters() {
+  renderList('squad');
+  renderList('reserve');
+  updateCounts();
+  document.getElementById('addSquadBtn').disabled = squadPlayers.length >= 10;
+  document.getElementById('addReserveBtn').disabled = reservePlayers.length >= 5;
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function renderList(type) {
+  const list = type === 'squad' ? squadPlayers : reservePlayers;
+  const el = document.getElementById(type === 'squad' ? 'squadList' : 'reserveList');
+  el.innerHTML = list.map((p, i) => `
+    <div class="player-row">
+      <div class="player-num">${type === 'squad' ? i + 1 : 'R' + (i + 1)}</div>
+      <input type="text" placeholder="Player name" value="${escapeHtml(p.name)}"
+        oninput="updatePlayer('${type}',${p.id},'name',this.value)">
+      <input type="text" placeholder="Member no." value="${escapeHtml(p.memberNo)}"
+        oninput="updatePlayer('${type}',${p.id},'memberNo',this.value)">
+      <button class="remove-btn" onclick="removePlayer('${type}',${p.id})" aria-label="Remove player">
+        <i class="ti ti-x"></i>
+      </button>
+    </div>
+  `).join('');
+}
+
+function updateCounts() {
+  const squadNamed = squadPlayers.filter(p => p.name.trim()).length;
+  const reserveNamed = reservePlayers.filter(p => p.name.trim()).length;
+  document.getElementById('squadCount').textContent = squadNamed;
+  document.getElementById('reserveCount').textContent = reserveNamed;
+  const isDouble = DOUBLE_ROUNDS.includes(selectedRound);
+  const games = isDouble ? 2 : 1;
+  const total = squadNamed * MATCH_FEE * games;
+  document.getElementById('feeTotal').textContent = total.toLocaleString() + ' THB' + (isDouble ? ' (2 games)' : '');
+}
+
+function showMsg(text, type) {
+  const el = document.getElementById('msgBox');
+  el.textContent = text;
+  el.className = `msg ${type}`;
+  el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+async function submitRegistration() {
+  const contactName = document.getElementById('contactName').value.trim();
+  const contactEmail = document.getElementById('contactEmail').value.trim();
+  if (!selectedRound) return showMsg('Please select a match round.', 'error');
+  if (!contactName) return showMsg('Please enter your name.', 'error');
+  if (!contactEmail) return showMsg('Please enter your email.', 'error');
+  const namedSquad = squadPlayers.filter(p => p.name.trim());
+  const namedReserves = reservePlayers.filter(p => p.name.trim());
+  if (namedSquad.length === 0) return showMsg('Please add at least one squad player.', 'error');
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.innerHTML = 'Saving…';
+
+  const payload = {
+    roundLabel: ROUNDS[selectedRound],
+    contactName,
+    contactEmail,
+    players: [
+      ...namedSquad.map(p => ({ name: p.name, memberNo: p.memberNo, type: 'Squad' })),
+      ...namedReserves.map(p => ({ name: p.name, memberNo: p.memberNo, type: 'Reserve' }))
+    ]
+  };
+
+  try {
+    await fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    showMsg(`Registration submitted for ${ROUNDS[selectedRound]}. ${namedSquad.length} squad player(s) registered.`, 'success');
+    selectedRound = null;
+    squadPlayers = [];
+    reservePlayers = [];
+    document.getElementById('contactName').value = '';
+    document.getElementById('contactEmail').value = '';
+    document.querySelectorAll('.round-card').forEach(c => c.classList.remove('selected'));
+    renderRosters();
+    setTimeout(loadRegistrations, 1500);
+  } catch (e) {
+    showMsg('Could not save registration. Please check your connection and try again.', 'error');
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = '<i class="ti ti-send"></i> Submit registration';
+}
+
+async function loadRegistrations() {
+  const el = document.getElementById('regsList');
+  try {
+    const res = await fetch(SCRIPT_URL);
+    const rows = await res.json();
+    if (!rows || rows.length === 0) {
+      el.innerHTML = '<p class="no-regs">No registrations yet.</p>';
+      return;
+    }
+
+    const grouped = {};
+    rows.forEach(r => {
+      const key = r.Round || 'Unspecified';
+      if (!grouped[key]) grouped[key] = [];
+      grouped[key].push(r);
+    });
+
+    let html = '';
+    Object.keys(grouped).forEach(roundLabel => {
+      const list = grouped[roundLabel];
+      const squadCount = list.filter(r => r.Type === 'Squad').length;
+      const reserveCount = list.filter(r => r.Type === 'Reserve').length;
+      html += `<div style="margin-bottom:1.5rem;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <span class="round-group-title">${escapeHtml(roundLabel)}</span>
+          <span class="round-group-meta">${squadCount} squad · ${reserveCount} reserve</span>
+        </div>
+        <table class="reg-table">
+          <thead><tr><th>Player</th><th>Member no.</th><th>Submitted by</th><th>Type</th></tr></thead>
+          <tbody>`;
+      list.forEach(r => {
+        const isReserve = r.Type === 'Reserve';
+        html += `<tr>
+          <td>${escapeHtml(r['Player Name'] || '')}${isReserve ? '<span class="reserve-badge">Reserve</span>' : ''}</td>
+          <td>${escapeHtml(r['Member No'] || '–')}</td>
+          <td style="color:var(--text-secondary)">${escapeHtml(r['Contact Name'] || '')}</td>
+          <td><span class="reg-round-tag">${escapeHtml(r.Type || '')}</span></td>
+        </tr>`;
+      });
+      html += `</tbody></table></div>`;
+    });
+    el.innerHTML = html;
+  } catch (e) {
+    el.innerHTML = '<p class="no-regs">Could not load registrations right now.</p>';
+  }
+}
+
+addPlayer('squad');
+loadRegistrations();
+</script>
+</body>
+</html>
